@@ -6,7 +6,10 @@ data only; detection and isolation reported separately.
 
 **Result: Riemann mostly lost unconditioned; regime-conditioned residuals
 (RPM/TPS) tie RMS on rich mixture and detect the steady-offset faults RMS
-misses, at a false-alarm cost, isolation still behind RMS.** See
+misses, at a false-alarm cost, isolation still behind RMS. On-road
+follow-up (SCANIA Component X, real fleet gradual degradation): neither
+Riemann nor RMS detects above the healthy false-alarm rate at any
+threshold; Riemann is quieter, not better.** See
 [RESULTS.md](RESULTS.md) for the full numbers and verdict. Published as
 promised, win or lose.
 
@@ -17,3 +20,6 @@ port from https://github.com/SimoesCTT/riemann-ctt-api at
 
 Free demo API: https://riemann-ctt-api.onrender.com
 Research licence: https://payhip.com/b/6zHrs
+
+On-road test: `python3 run_onroad.py` — downloads SCANIA Component X
+validation files (CC BY 4.0, DOI 10.5878/bnh5-ka77).

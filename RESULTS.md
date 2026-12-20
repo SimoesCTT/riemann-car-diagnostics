@@ -184,3 +184,75 @@ RPM/load-conditioned residuals Riemann detects steady mixture/voltage
 offsets that RMS and unconditioned residuals miss entirely, at a false-alarm
 cost; it is not yet a diagnostic tool, and on-road data with gradual onsets
 remains the untested case.
+
+## On-road gradual-degradation test: SCANIA Component X, 2026-12-21
+
+Dataset search first, as promised: EngineAD (25 commercial vehicles,
+expert labels) is available only upon request, not direct download; ROAD
+is CAN intrusion attacks on a dynamometer, not degradation. The genuinely
+public, direct-download, on-road gradual-degradation set is SCANIA
+Component X (Kharazian et al., Scientific Data 2025; Swedish National Data
+Service, DOI 10.5878/bnh5-ka77, CC BY 4.0): operational counter/histogram
+readouts from a real truck fleet, repair records for one anonymised engine
+component. Validation segment used (5,046 vehicles, 196,227 readouts);
+each vehicle's last readout is randomly placed and labelled by
+time-to-failure window: class 0 = >48 time_step / no failure in window
+(4,910), 1 = 48-24 (16), 2 = 24-12 (14), 3 = 12-6 (30), 4 = 6-0 (76).
+
+Caveats: variable names are anonymised, so no RPM/load regime channel can
+be identified; regime here is usage intensity (log dt + total counter
+increment rate). Counters are cumulative, so features are increments per
+time_step, log1p. Readouts are irregular workshop/remote snapshots, not
+1 Hz OBD. Sequences with >=15 readouts kept: 4,313 vehicles (124 fault).
+Healthy class-0 vehicles split by vehicle: train 300 / validation 500 /
+test 500. Detection trained on healthy train only; monitored = 12
+increment features selected on healthy train only. Rolling 8-readout
+windows. Thresholds from healthy validation windows only; full tradeoff
+curve below, no threshold chosen on fault data.
+
+### Tradeoff curve (vehicle alarm rate: any window alarms)
+
+| Healthy-val percentile | Riemann healthy FA | Riemann all-fault | Riemann class 4 (6-0) | RMS healthy FA | RMS all-fault | RMS class 4 |
+|---|---|---|---|---|---|---|
+| 90 | 0.254 | 0.202 | 0.261 | 0.412 | 0.307 | 0.348 |
+| 95 | 0.154 | 0.113 | 0.159 | 0.244 | 0.186 | 0.217 |
+| 97.5 | 0.092 | 0.065 | 0.087 | 0.158 | 0.113 | 0.116 |
+| 99 | 0.030 | 0.040 | 0.044 | 0.092 | 0.065 | 0.058 |
+| 99.5 | 0.014 | 0.008 | 0.000 | 0.044 | 0.057 | 0.044 |
+
+Final-window alarm rate at the 95th percentile: Riemann fault 0.073 vs
+healthy 0.060; RMS fault 0.065 vs healthy 0.078. Class 2 (24-12 before
+failure) never alarms under Riemann at any threshold. First-alarm lead
+times are not meaningful here: alarms fire throughout healthy sequences
+too, so a median lead of ~48 time_step before the last readout at the 95th
+percentile is mostly false-alarm timing, not early detection.
+
+### Isolation (time-to-failure bin, supervised centroids, 63 tested)
+
+Riemann 0.302, RMS 0.206. Both are below the majority-class rate
+(always predict class 4: 0.556), so neither isolates usefully; Riemann is
+less bad.
+
+### Verdict
+
+On real on-road gradual degradation, neither method detects: at every
+threshold, fault vehicles alarm at about the healthy false-alarm rate.
+Riemann's one real edge is false-alarm discipline — at matched healthy
+validation percentiles its healthy vehicle false-alarm rate is roughly
+40% lower than RMS (0.154 vs 0.244 at 95th; 0.030 vs 0.092 at 99th) —
+but it buys that with equal-or-lower fault detection, so it is a quieter
+detector, not a better one. Threshold tuning on healthy validation cuts
+false alarms exactly as expected and detection falls with them; there is
+no operating point on this curve worth deploying.
+
+Updated honest claim: regime conditioning fixed steady-offset blindness
+in lab data; on anonymised on-road counter readouts with usage-intensity
+regime only, Riemann does not detect imminent Component X failure above
+chance. Named next steps, in order: identified RPM/load regime channels
+(not available in this anonymised set), histogram-shape features instead
+of raw increments, and per-vehicle baseline normalisation. Until then,
+no car-diagnostics claim.
+
+Reproduce: `python3 run_onroad.py` (downloads SCANIA validation files,
+CC BY 4.0; needs NumPy and the reservoir port as above).
+Raw output: `results_onroad.json`.
