@@ -1,7 +1,9 @@
 {
   "thresholds_95pct_healthy_val": {
     "riemann": 1.3277268411930463,
-    "rms": 1.0007476133860194
+    "rms": 1.0007476133860194,
+    "riemann_regime_conditioned": 2.7631407658287492,
+    "regime_bin_control": 1.4296210357702326
   },
   "detection": {
     "riemann": {
@@ -54,6 +56,58 @@
         "episodes": 0,
         "windows": 25,
         "median_score": 0.775
+      }
+    },
+    "riemann_regime_conditioned": {
+      "no fault": {
+        "alarm_rate": 0.08,
+        "episodes": 2,
+        "windows": 25,
+        "median_score": 2.342
+      },
+      "rich mixture": {
+        "alarm_rate": 0.48,
+        "episodes": 3,
+        "windows": 25,
+        "median_score": 2.038
+      },
+      "lean mixture": {
+        "alarm_rate": 0.28,
+        "episodes": 2,
+        "windows": 25,
+        "median_score": 2.446
+      },
+      "low voltage": {
+        "alarm_rate": 0.28,
+        "episodes": 2,
+        "windows": 25,
+        "median_score": 2.461
+      }
+    },
+    "regime_bin_control": {
+      "no fault": {
+        "alarm_rate": 0.0,
+        "episodes": 0,
+        "windows": 25,
+        "median_score": 1.066
+      },
+      "rich mixture": {
+        "alarm_rate": 0.48,
+        "episodes": 3,
+        "windows": 25,
+        "median_score": 1.424
+      },
+      "lean mixture": {
+        "alarm_rate": 0.0,
+        "episodes": 0,
+        "windows": 25,
+        "median_score": 0.66
+      },
+      "low voltage": {
+        "alarm_rate": 0.0,
+        "episodes": 0,
+        "windows": 25,
+        "median_score": 0.658
       }
     }
   },
@@ -133,6 +187,82 @@
           null
         ]
       }
+    },
+    "riemann_regime_conditioned": {
+      "rich mixture": {
+        "median_delay_samples": 50.0,
+        "detected_of_6": 3,
+        "delays": [
+          50,
+          null,
+          null,
+          null,
+          150,
+          50
+        ]
+      },
+      "lean mixture": {
+        "median_delay_samples": null,
+        "detected_of_6": 0,
+        "delays": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "low voltage": {
+        "median_delay_samples": 100.0,
+        "detected_of_6": 1,
+        "delays": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          100
+        ]
+      }
+    },
+    "regime_bin_control": {
+      "rich mixture": {
+        "median_delay_samples": 100.0,
+        "detected_of_6": 3,
+        "delays": [
+          100,
+          null,
+          null,
+          null,
+          200,
+          100
+        ]
+      },
+      "lean mixture": {
+        "median_delay_samples": null,
+        "detected_of_6": 0,
+        "delays": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "low voltage": {
+        "median_delay_samples": null,
+        "detected_of_6": 0,
+        "delays": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
     }
   },
   "isolation": {
@@ -147,6 +277,18 @@
       "lean mixture": 0.56,
       "low voltage": 0.28,
       "overall": 0.44
+    },
+    "riemann_regime_conditioned": {
+      "rich mixture": 0.48,
+      "lean mixture": 0.48,
+      "low voltage": 0.2,
+      "overall": 0.387
+    },
+    "regime_bin_control": {
+      "rich mixture": 0.32,
+      "lean mixture": 0.2,
+      "low voltage": 0.52,
+      "overall": 0.347
     }
   },
   "healthy_residual_scale": {
@@ -154,5 +296,32 @@
     "RPM": 0.074,
     "CO": 0.049,
     "Lambda": 0.582
+  },
+  "regime_conditioned": {
+    "regime_channels": [
+      "RPM",
+      "TPS"
+    ],
+    "monitored_channels": [
+      "MAP",
+      "CO",
+      "Lambda"
+    ],
+    "exo_healthy_residual_scale": {
+      "MAP": 0.0632,
+      "CO": 0.0549,
+      "Lambda": 0.5782
+    },
+    "regime_bin_counts_healthy_train": [
+      1312,
+      356,
+      999,
+      1163,
+      820,
+      683,
+      1,
+      1593,
+      1073
+    ]
   }
 }

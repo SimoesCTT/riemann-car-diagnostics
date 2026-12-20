@@ -4,8 +4,11 @@ Riemann-CTT Reservoir (v0.8.1 Single) vs plain RMS threshold on the public
 EngineFaultDB labelled engine-fault dataset. Detection trained on healthy
 data only; detection and isolation reported separately.
 
-**Result: Riemann mostly lost.** See [RESULTS.md](RESULTS.md) for the full
-numbers and verdict. Published as promised, win or lose.
+**Result: Riemann mostly lost unconditioned; regime-conditioned residuals
+(RPM/TPS) tie RMS on rich mixture and detect the steady-offset faults RMS
+misses, at a false-alarm cost, isolation still behind RMS.** See
+[RESULTS.md](RESULTS.md) for the full numbers and verdict. Published as
+promised, win or lose.
 
 Run: `python3 run_test.py` — downloads EngineFaultDB (GPL-3.0) from
 https://github.com/leoxthomas/EngineFaultDB ; needs NumPy and the reservoir
