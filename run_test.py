@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Riemann-CTT Reservoir vs plain RMS on EngineFaultDB (public, GPL-3.0).
+
+Protocol (promised publicly 2026-12-21):
+- Public labelled-fault vehicle dataset, downloaded by this script.
+- Detection trained on healthy data only (label 0, first half).
+- Detection and isolation reported separately.
+- No cherry-picking: fixed windows/offsets, all faults, results as measured.
+
+Dataset caveat: EngineFaultDB has no timestamps and no fault-onset markers,
+so detection delay is measured in samples on spliced healthy->fault
+sequences, not seconds, and there is no true pre-fault lead time to measure.
+"""
+import json, os, sys, urllib.request
+import numpy as np
+
+DATA_URL = ("https://raw.githubusercontent.com/leoxthomas/EngineFaultDB/"
+            "main/EngineFaultDB_Final.csv")
+HERE = os.path.dirname(os.path.abspath(__file__))
+CSV = os.path.join(HERE, "data", "EngineFaultDB_Final.csv")
+# OBD-II-obtainable channels: MAP, TPS, RPM, Speed, CO, HC, O2, Lambda
+# (indices into the 14 feature columns; dyno Force/Power/consumption excluded)
+CHANNELS = [0, 4, 8, 12]
+CH_NAMES = ["MAP", "RPM", "CO", "Lambda"]
+LABELS = {0: "no fault", 1: "rich mixture", 2: "lean mixture", 3: "low voltage"}
+WIN = 120          # window length (samples)
+N_WIN = 25         # windows per class for detection/isolation test
+sys.path.insert(0, os.path.expanduser("~/workspace/riemann-ctt-api"))
+from reservoir import Reservoir, RidgeReadout  # noqa: E402
+
+
+def load():
+    if not os.path.exists(CSV):
+        os.makedirs(os.path.dirname(CSV), exist_ok=True)
+        urllib.request.urlretrieve(DATA_URL, CSV)
+    d = np.loadtxt(CSV, delimiter=",", skiprows=1)
+    y = d[:, 0].astype(int)
+    X = d[:, 1:][:, CHANNELS].copy()
+    
+    return X, y
+
+
+def windows(block, n=N_WIN, win=WIN):
+    """n evenly spaced non-overlapping-ish windows from a class block."""
+    starts = np.linspace(0, len(block) - win, n).astype(int)
+    return [block[s:s + win] for s in starts]
+
+
+def main():
+    X, y = load()
+    blocks = {c: X[y == c] for c in range(4)}
+    healthy = blocks[0]
+    h_train, h_rest = healthy[:8000], healthy[8000:]
+    h_val, h_test = h_rest[:4000], h_rest[4000:]
+    mu, sd = h_train.mean(0), h_train.std(0) + 1e-9
+    Z = {c: (b - mu) / sd for c, b in blocks.items()}
+    z_train = (h_train - mu) / sd
+    z_val = (h_val - mu) / sd
+    z_test_h = (h_test - mu) / sd
+
+    # --- Riemann: per-channel one-step readout trained on healthy only ---
+    readouts, resid_scale = [], []
+    for ch in range(len(CHANNELS)):
+        F, T = [], []
+        for seg in range(4):
+            series = z_train[seg * 2000:seg * 2000 + 1500, ch]
+            feats = Reservoir(seed=0).run(series, washout=100)
+            F.append(feats[:-1]); T.append(series[101:])
+        F = np.vstack(F); T = np.concatenate(T)
+        ro = RidgeReadout().fit(F, T)
+        pred = ro.predict(F)
+        resid_scale.append(np.sqrt(np.mean((T - pred) ** 2)))
+        readouts.append(ro)
+    resid_scale = np.array(resid_scale)
+
+    def riemann_profile(win_z):
+        """Per-channel residual RMSE / healthy residual scale."""
+        prof = []
+        for ch in range(len(CHANNELS)):
+            s = win_z[:, ch]
+            feats = Reservoir(seed=0).run(s, washout=50)
+            pred = readouts[ch].predict(feats[:-1])
+            rmse = np.sqrt(np.mean((s[51:] - pred) ** 2))
+            prof.append(rmse / resid_scale[ch])
+        return np.array(prof)
+
+    def rms_profile(win_z):
+        return np.sqrt(np.mean(win_z ** 2, axis=0))
+
+    def score(prof):
+        return float(np.mean(np.log1p(prof)))
+
+    # --- thresholds from healthy validation windows (95th percentile) ---
+    val_wins = windows(z_val)
+    thr = {}
+    for name, fn in [("riemann", riemann_profile), ("rms", rms_profile)]:
+        thr[name] = float(np.percentile([score(fn(w)) for w in val_wins], 95))
+
+    # --- detection: healthy test + each fault (second half of fault blocks
+    #     for test; first half reserved for isolation centroids) ---
+    test_wins = {0: windows(z_test_h)}
+    for c in (1, 2, 3):
+        test_wins[c] = windows(Z[c][len(Z[c]) // 2:])
+    profiles = {name: {} for name in thr}
+    for name, fn in [("riemann", riemann_profile), ("rms", rms_profile)]:
+        for c in range(4):
+            profiles[name][c] = [fn(w) for w in test_wins[c]]
+
+    detection = {}
+    for name in thr:
+        detection[name] = {}
+        for c in range(4):
+            scores = [score(p) for p in profiles[name][c]]
+            alarms = [s > thr[name] for s in scores]
+            episodes = sum(1 for i, a in enumerate(alarms)
+                           if a and (i == 0 or not alarms[i - 1]))
+            detection[name][LABELS[c]] = {
+                "alarm_rate": round(float(np.mean(alarms)), 3),
+                "episodes": episodes, "windows": len(alarms),
+                "median_score": round(float(np.median(scores)), 3)}
+
+    # --- detection delay: spliced healthy->fault, sliding score ---
+    delays = {name: {} for name in thr}
+    for name, fn in [("riemann", riemann_profile), ("rms", rms_profile)]:
+        for c in (1, 2, 3):
+            ds = []
+            for t in range(6):
+                h_seg = z_test_h[t * 350:t * 350 + 200]
+                f_seg = Z[c][len(Z[c]) // 2 + t * 600:
+                             len(Z[c]) // 2 + t * 600 + 400]
+                seq = np.vstack([h_seg, f_seg])
+                delay = None
+                for end in range(200, len(seq), 50):
+                    w = seq[end - WIN:end]
+                    if score(fn(w)) > thr[name]:
+                        delay = end - 200
+                        break
+                ds.append(delay)
+            delays[name][LABELS[c]] = {
+                "median_delay_samples": (None if all(d is None for d in ds)
+                                         else float(np.median(
+                                             [d for d in ds if d is not None]))),
+                "detected_of_6": sum(d is not None for d in ds),
+                "delays": ds}
+
+    # --- isolation: nearest centroid of channel profile (supervised
+    #     centroids from first half of each fault block) ---
+    isolation = {}
+    for name, fn in [("riemann", riemann_profile), ("rms", rms_profile)]:
+        centroids = {}
+        for c in (1, 2, 3):
+            cw = windows(Z[c][:len(Z[c]) // 2], n=20)
+            centroids[c] = np.mean([np.log1p(fn(w)) for w in cw], axis=0)
+        isolation[name] = {}
+        correct = total = 0
+        for c in (1, 2, 3):
+            ok = 0
+            for p in profiles[name][c]:
+                pred = min(centroids,
+                           key=lambda k: np.linalg.norm(np.log1p(p) - centroids[k]))
+                ok += pred == c
+            isolation[name][LABELS[c]] = round(ok / len(profiles[name][c]), 3)
+            correct += ok
+            total += len(profiles[name][c])
+        isolation[name]["overall"] = round(correct / total, 3)
+
+    out = {"thresholds_95pct_healthy_val": thr, "detection": detection,
+           "detection_delay_spliced": delays, "isolation": isolation,
+           "healthy_residual_scale": dict(zip(CH_NAMES,
+                                              resid_scale.round(3)))}
+    print(json.dumps(out, indent=2))
+    with open(os.path.join(HERE, "results.json"), "w") as f:
+        json.dump(out, f, indent=2)
+
+
+if __name__ == "__main__":
+    main()
