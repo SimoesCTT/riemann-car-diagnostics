@@ -1,0 +1,16 @@
+# Riemann car diagnostics test
+
+Riemann-CTT Reservoir (v0.8.1 Single) vs plain RMS threshold on the public
+EngineFaultDB labelled engine-fault dataset. Detection trained on healthy
+data only; detection and isolation reported separately.
+
+**Result: Riemann mostly lost.** See [RESULTS.md](RESULTS.md) for the full
+numbers and verdict. Published as promised, win or lose.
+
+Run: `python3 run_test.py` — downloads EngineFaultDB (GPL-3.0) from
+https://github.com/leoxthomas/EngineFaultDB ; needs NumPy and the reservoir
+port from https://github.com/SimoesCTT/riemann-ctt-api at
+`~/workspace/riemann-ctt-api` (adjust the path in the script).
+
+Free demo API: https://riemann-ctt-api.onrender.com
+Research licence: https://payhip.com/b/6zHrs
