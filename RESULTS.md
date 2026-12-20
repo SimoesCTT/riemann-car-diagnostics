@@ -256,3 +256,79 @@ no car-diagnostics claim.
 Reproduce: `python3 run_onroad.py` (downloads SCANIA validation files,
 CC BY 4.0; needs NumPy and the reservoir port as above).
 Raw output: `results_onroad.json`.
+
+## Per-vehicle baselines + histogram/Wasserstein, SCANIA, 2026-12-21
+
+Grok's named next steps, implemented as specified: per-vehicle baselines
+(each vehicle's early segment as its own distribution), histogram-shape /
+Wasserstein features, gap-tolerant windows for the irregular snapshots.
+Same usable vehicles, same healthy split by vehicle (seed 20261221,
+train 300 / val 500 / test 500), thresholds from healthy validation
+windows only. Previous Riemann (regime-conditioned) and RMS recomputed
+on the identical evaluation windows as baselines, so their numbers move
+slightly from the section above.
+
+Method details: baseline = first max(6, min(20, n//3)) increments of the
+vehicle's own sequence (assumption: early segment healthier than the
+end, whose readout is labelled by time-to-failure). Windows are
+gap-tolerant: post-baseline increments within the trailing 35 time_step
+(median span of 8 readouts), 4-12 increments, no forced regular grid.
+Methods: `pv_riemann` = regime-conditioned residuals divided by the
+vehicle's own baseline median |residual| per channel (floored at 0.5x
+fleet scale); `pv_wasserstein_channels` = per monitored channel,
+Wasserstein-1 between baseline and window increment-rate distributions;
+`pv_wasserstein_histograms` = the 6 true histogram variable groups
+(10/10/10/11/20/36 bins), W1 over bin index between baseline and window
+counter-increment distributions; `pv_mean_shift` = non-Wasserstein
+per-vehicle control, |window mean - baseline mean| / baseline sd.
+Channel scales from healthy-train windows only.
+
+### Tradeoff (vehicle alarm rate: any window alarms; healthy / all-fault / class 4)
+
+| Healthy-val pct | RMS | Riemann prev | PV Riemann | PV W1 channels | PV W1 histograms | PV mean-shift |
+|---|---|---|---|---|---|---|
+| 90 | .360/.307/.290 | .240/.177/.217 | .286/.226/.188 | .312/.282/.290 | .226/.218/.232 | .378/.347/.333 |
+| 95 | .232/.177/.174 | .134/.089/.130 | .160/.105/.101 | .196/.177/.174 | .148/.121/.101 | .186/.169/.159 |
+| 97.5 | .142/.073/.043 | .070/.057/.072 | .068/.073/.087 | .116/.137/.145 | .104/.065/.058 | .114/.089/.087 |
+| 99 | .070/.057/.029 | .034/.040/.043 | .032/.016/.029 | .056/.048/.043 | .044/.040/.029 | .058/.048/.058 |
+| 99.5 | .040/.032/.014 | .016/.008/.000 | .024/.016/.029 | .030/.032/.029 | .040/.040/.029 | .036/.040/.058 |
+
+Final-window alarm at 95th: healthy vs all-fault — RMS .078/.057,
+Riemann prev .052/.048, PV Riemann .054/.057, PV W1 channels .084/.089,
+PV W1 histograms .092/.057, PV mean-shift .098/.097. Median final-window
+score, healthy test vs class 4: every method scores class 4 at or below
+healthy except PV W1 histograms (.812 vs .820, a hair above).
+
+### Isolation (time-to-failure bin, 63 tested, majority class 0.556)
+
+RMS 0.238, Riemann prev 0.317, PV Riemann 0.270, PV W1 channels 0.302,
+PV W1 histograms 0.270, PV mean-shift 0.317. All below majority-class;
+none isolates usefully.
+
+### Verdict
+
+Per-vehicle baselines and Wasserstein features do not rescue detection
+on this data. The single cell where fault alarms exceed healthy false
+alarms by a visible margin — PV W1 channels at the 97.5th percentile,
+0.137 vs 0.116 (class 4: 0.145) — does not hold at 95th (0.177 vs
+0.196), its median class-4 final score sits below healthy, and with 124
+fault vehicles the gap is a handful of trucks: noise, not separation.
+PV Riemann is worse than fleet-scaled Riemann at 95th (fault 0.105 vs
+0.089 at higher false alarms 0.160 vs 0.134) — per-vehicle residual
+normalisation amplifies quiet vehicles' noise. Histogram-shape W1 is
+the only score whose class-4 median exceeds healthy at all, and by
+0.008; its alarm rates stay below the false-alarm floor. The simple
+mean-shift control matches or beats the Wasserstein variants, so the
+distribution-shape machinery buys nothing here over a per-vehicle mean.
+
+Honest claim, updated: on anonymised SCANIA counter readouts, neither
+fleet nor per-vehicle baselines, neither scalar thresholds nor
+Wasserstein distribution distances, separate imminent Component X
+failure from healthy fleet variance. What remains untested is what this
+dataset cannot provide: identified RPM/load channels, true 1 Hz
+on-road signals (vibration/temperature/current), and longer per-vehicle
+healthy baselines than a median 34-readout trace allows. No
+car-diagnostics claim.
+
+Reproduce: `python3 run_pervehicle.py`. Raw output:
+`results_pervehicle.json`.

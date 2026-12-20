@@ -1,0 +1,1311 @@
+{
+  "dataset": "SCANIA Component X validation segment, CC BY 4.0, doi:10.5878/bnh5-ka77",
+  "usable_vehicles": 4313,
+  "healthy_split": {
+    "train": 300,
+    "val": 500,
+    "test": 500
+  },
+  "fault_vehicles": {
+    "1": 16,
+    "2": 14,
+    "3": 25,
+    "4": 69
+  },
+  "monitored_features": [
+    "397_5",
+    "837_0",
+    "272_5",
+    "167_6",
+    "397_11",
+    "459_15",
+    "158_0",
+    "397_34",
+    "459_16",
+    "291_10",
+    "397_4",
+    "397_33"
+  ],
+  "histogram_groups": {
+    "158": 10,
+    "167": 10,
+    "272": 10,
+    "291": 11,
+    "397": 36,
+    "459": 20
+  },
+  "baseline": "first max(6,min(20,n//3)) increments per vehicle",
+  "window": "gap-tolerant trailing 35.0 time_step, 4-12 post-baseline increments",
+  "thresholds_healthy_val_percentile": {
+    "rms_prev": {
+      "90": 0.9713422767102073,
+      "95": 1.0310011037145146,
+      "97.5": 1.0813096962999311,
+      "99": 1.1376573029495565,
+      "99.5": 1.1711665988405116
+    },
+    "riemann_prev": {
+      "90": 1.029699265359561,
+      "95": 1.090898301288353,
+      "97.5": 1.145030425762391,
+      "99": 1.187430384808817,
+      "99.5": 1.2399915093136942
+    },
+    "pv_riemann": {
+      "90": 0.9428939638217968,
+      "95": 1.0072702818840276,
+      "97.5": 1.0649343434834249,
+      "99": 1.1192101922382671,
+      "99.5": 1.1604945748646371
+    },
+    "pv_wasserstein_channels": {
+      "90": 1.1309082102660777,
+      "95": 1.2721832149202559,
+      "97.5": 1.4103653058841625,
+      "99": 1.5885716431116894,
+      "99.5": 1.6981552541739722
+    },
+    "pv_wasserstein_histograms": {
+      "90": 1.194306115918622,
+      "95": 1.3456603613029265,
+      "97.5": 1.4749256830150024,
+      "99": 1.5947217023885885,
+      "99.5": 1.661216330416918
+    },
+    "pv_mean_shift": {
+      "90": 1.3889687931346406,
+      "95": 1.7620117694712856,
+      "97.5": 2.086774611109568,
+      "99": 2.568717887990996,
+      "99.5": 2.7606225215155105
+    }
+  },
+  "tradeoff": {
+    "90": {
+      "rms_prev": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.36,
+          "final_window_alarm_rate": 0.136,
+          "window_alarm_rate": 0.1066,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.375,
+          "final_window_alarm_rate": 0.1875,
+          "window_alarm_rate": 0.0999,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.2143,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.041,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.36,
+          "final_window_alarm_rate": 0.08,
+          "window_alarm_rate": 0.0918,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.2899,
+          "final_window_alarm_rate": 0.1304,
+          "window_alarm_rate": 0.0832,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.3065,
+          "final_window_alarm_rate": 0.1129,
+          "window_alarm_rate": 0.0823,
+          "vehicles": 124
+        }
+      },
+      "riemann_prev": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.24,
+          "final_window_alarm_rate": 0.1,
+          "window_alarm_rate": 0.0884,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.25,
+          "final_window_alarm_rate": 0.125,
+          "window_alarm_rate": 0.0912,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.12,
+          "final_window_alarm_rate": 0.04,
+          "window_alarm_rate": 0.0365,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.2174,
+          "final_window_alarm_rate": 0.1159,
+          "window_alarm_rate": 0.0936,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.1774,
+          "final_window_alarm_rate": 0.0887,
+          "window_alarm_rate": 0.0712,
+          "vehicles": 124
+        }
+      },
+      "pv_riemann": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.286,
+          "final_window_alarm_rate": 0.134,
+          "window_alarm_rate": 0.0753,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.4375,
+          "final_window_alarm_rate": 0.3125,
+          "window_alarm_rate": 0.1516,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.2857,
+          "final_window_alarm_rate": 0.2143,
+          "window_alarm_rate": 0.0302,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.16,
+          "final_window_alarm_rate": 0.08,
+          "window_alarm_rate": 0.0386,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.1884,
+          "final_window_alarm_rate": 0.0725,
+          "window_alarm_rate": 0.0429,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.2258,
+          "final_window_alarm_rate": 0.121,
+          "window_alarm_rate": 0.0546,
+          "vehicles": 124
+        }
+      },
+      "pv_wasserstein_channels": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.312,
+          "final_window_alarm_rate": 0.138,
+          "window_alarm_rate": 0.0917,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.25,
+          "final_window_alarm_rate": 0.1875,
+          "window_alarm_rate": 0.1036,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.2143,
+          "final_window_alarm_rate": 0.0714,
+          "window_alarm_rate": 0.1087,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.32,
+          "final_window_alarm_rate": 0.2,
+          "window_alarm_rate": 0.1353,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.2899,
+          "final_window_alarm_rate": 0.1594,
+          "window_alarm_rate": 0.0741,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.2823,
+          "final_window_alarm_rate": 0.1613,
+          "window_alarm_rate": 0.0941,
+          "vehicles": 124
+        }
+      },
+      "pv_wasserstein_histograms": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.226,
+          "final_window_alarm_rate": 0.152,
+          "window_alarm_rate": 0.0858,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.125,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0206,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.2857,
+          "final_window_alarm_rate": 0.1429,
+          "window_alarm_rate": 0.1506,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.2,
+          "final_window_alarm_rate": 0.12,
+          "window_alarm_rate": 0.109,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.2319,
+          "final_window_alarm_rate": 0.1739,
+          "window_alarm_rate": 0.0585,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.2177,
+          "final_window_alarm_rate": 0.1371,
+          "window_alarm_rate": 0.0742,
+          "vehicles": 124
+        }
+      },
+      "pv_mean_shift": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.378,
+          "final_window_alarm_rate": 0.196,
+          "window_alarm_rate": 0.1442,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.3125,
+          "final_window_alarm_rate": 0.0625,
+          "window_alarm_rate": 0.0738,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.3571,
+          "final_window_alarm_rate": 0.0714,
+          "window_alarm_rate": 0.1053,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.4,
+          "final_window_alarm_rate": 0.32,
+          "window_alarm_rate": 0.2376,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.3333,
+          "final_window_alarm_rate": 0.2029,
+          "window_alarm_rate": 0.1446,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.3468,
+          "final_window_alarm_rate": 0.1935,
+          "window_alarm_rate": 0.1498,
+          "vehicles": 124
+        }
+      }
+    },
+    "95": {
+      "rms_prev": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.232,
+          "final_window_alarm_rate": 0.078,
+          "window_alarm_rate": 0.0607,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.3125,
+          "final_window_alarm_rate": 0.1875,
+          "window_alarm_rate": 0.0365,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.0714,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0276,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.16,
+          "final_window_alarm_rate": 0.04,
+          "window_alarm_rate": 0.0429,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.1739,
+          "final_window_alarm_rate": 0.0435,
+          "window_alarm_rate": 0.0249,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.1774,
+          "final_window_alarm_rate": 0.0565,
+          "window_alarm_rate": 0.0303,
+          "vehicles": 124
+        }
+      },
+      "riemann_prev": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.134,
+          "final_window_alarm_rate": 0.052,
+          "window_alarm_rate": 0.0421,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.0625,
+          "final_window_alarm_rate": 0.0625,
+          "window_alarm_rate": 0.0245,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.04,
+          "final_window_alarm_rate": 0.04,
+          "window_alarm_rate": 0.0278,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.1304,
+          "final_window_alarm_rate": 0.058,
+          "window_alarm_rate": 0.0428,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.0887,
+          "final_window_alarm_rate": 0.0484,
+          "window_alarm_rate": 0.0326,
+          "vehicles": 124
+        }
+      },
+      "pv_riemann": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.16,
+          "final_window_alarm_rate": 0.054,
+          "window_alarm_rate": 0.0367,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.1875,
+          "final_window_alarm_rate": 0.125,
+          "window_alarm_rate": 0.0868,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.0714,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0079,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.08,
+          "final_window_alarm_rate": 0.08,
+          "window_alarm_rate": 0.0177,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.1014,
+          "final_window_alarm_rate": 0.0435,
+          "window_alarm_rate": 0.0235,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.1048,
+          "final_window_alarm_rate": 0.0565,
+          "window_alarm_rate": 0.0288,
+          "vehicles": 124
+        }
+      },
+      "pv_wasserstein_channels": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.196,
+          "final_window_alarm_rate": 0.084,
+          "window_alarm_rate": 0.0493,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.125,
+          "final_window_alarm_rate": 0.125,
+          "window_alarm_rate": 0.0729,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.1429,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0478,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.24,
+          "final_window_alarm_rate": 0.12,
+          "window_alarm_rate": 0.0475,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.1739,
+          "final_window_alarm_rate": 0.087,
+          "window_alarm_rate": 0.0465,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.1774,
+          "final_window_alarm_rate": 0.0887,
+          "window_alarm_rate": 0.0502,
+          "vehicles": 124
+        }
+      },
+      "pv_wasserstein_histograms": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.148,
+          "final_window_alarm_rate": 0.092,
+          "window_alarm_rate": 0.0479,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.0625,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0089,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.2857,
+          "final_window_alarm_rate": 0.1429,
+          "window_alarm_rate": 0.1428,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.12,
+          "final_window_alarm_rate": 0.08,
+          "window_alarm_rate": 0.0842,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.1014,
+          "final_window_alarm_rate": 0.0435,
+          "window_alarm_rate": 0.0294,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.121,
+          "final_window_alarm_rate": 0.0565,
+          "window_alarm_rate": 0.0506,
+          "vehicles": 124
+        }
+      },
+      "pv_mean_shift": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.186,
+          "final_window_alarm_rate": 0.098,
+          "window_alarm_rate": 0.078,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.0625,
+          "final_window_alarm_rate": 0.0625,
+          "window_alarm_rate": 0.0104,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.1429,
+          "final_window_alarm_rate": 0.0714,
+          "window_alarm_rate": 0.0373,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.28,
+          "final_window_alarm_rate": 0.2,
+          "window_alarm_rate": 0.1017,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.1594,
+          "final_window_alarm_rate": 0.0725,
+          "window_alarm_rate": 0.0873,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.1694,
+          "final_window_alarm_rate": 0.0968,
+          "window_alarm_rate": 0.0746,
+          "vehicles": 124
+        }
+      }
+    },
+    "97.5": {
+      "rms_prev": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.142,
+          "final_window_alarm_rate": 0.052,
+          "window_alarm_rate": 0.0342,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.0625,
+          "final_window_alarm_rate": 0.0625,
+          "window_alarm_rate": 0.0104,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.0714,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0161,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.16,
+          "final_window_alarm_rate": 0.04,
+          "window_alarm_rate": 0.0277,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.0435,
+          "final_window_alarm_rate": 0.029,
+          "window_alarm_rate": 0.0041,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.0726,
+          "final_window_alarm_rate": 0.0323,
+          "window_alarm_rate": 0.011,
+          "vehicles": 124
+        }
+      },
+      "riemann_prev": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.07,
+          "final_window_alarm_rate": 0.022,
+          "window_alarm_rate": 0.0181,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.0625,
+          "final_window_alarm_rate": 0.0625,
+          "window_alarm_rate": 0.0136,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.04,
+          "final_window_alarm_rate": 0.04,
+          "window_alarm_rate": 0.022,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.0725,
+          "final_window_alarm_rate": 0.0145,
+          "window_alarm_rate": 0.0166,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.0565,
+          "final_window_alarm_rate": 0.0242,
+          "window_alarm_rate": 0.0154,
+          "vehicles": 124
+        }
+      },
+      "pv_riemann": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.068,
+          "final_window_alarm_rate": 0.02,
+          "window_alarm_rate": 0.0155,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.125,
+          "final_window_alarm_rate": 0.0625,
+          "window_alarm_rate": 0.0335,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.04,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0033,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.087,
+          "final_window_alarm_rate": 0.0145,
+          "window_alarm_rate": 0.0126,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.0726,
+          "final_window_alarm_rate": 0.0161,
+          "window_alarm_rate": 0.012,
+          "vehicles": 124
+        }
+      },
+      "pv_wasserstein_channels": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.116,
+          "final_window_alarm_rate": 0.046,
+          "window_alarm_rate": 0.0234,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.125,
+          "final_window_alarm_rate": 0.0625,
+          "window_alarm_rate": 0.026,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.0714,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0276,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.16,
+          "final_window_alarm_rate": 0.04,
+          "window_alarm_rate": 0.0172,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.1449,
+          "final_window_alarm_rate": 0.0725,
+          "window_alarm_rate": 0.03,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.1371,
+          "final_window_alarm_rate": 0.0565,
+          "window_alarm_rate": 0.0266,
+          "vehicles": 124
+        }
+      },
+      "pv_wasserstein_histograms": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.104,
+          "final_window_alarm_rate": 0.052,
+          "window_alarm_rate": 0.0287,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.2143,
+          "final_window_alarm_rate": 0.1429,
+          "window_alarm_rate": 0.1324,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.04,
+          "final_window_alarm_rate": 0.04,
+          "window_alarm_rate": 0.04,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.058,
+          "final_window_alarm_rate": 0.029,
+          "window_alarm_rate": 0.0172,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.0645,
+          "final_window_alarm_rate": 0.0403,
+          "window_alarm_rate": 0.0326,
+          "vehicles": 124
+        }
+      },
+      "pv_mean_shift": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.114,
+          "final_window_alarm_rate": 0.064,
+          "window_alarm_rate": 0.0537,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.0714,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0184,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.16,
+          "final_window_alarm_rate": 0.12,
+          "window_alarm_rate": 0.0743,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.087,
+          "final_window_alarm_rate": 0.0435,
+          "window_alarm_rate": 0.0632,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.0887,
+          "final_window_alarm_rate": 0.0484,
+          "window_alarm_rate": 0.0522,
+          "vehicles": 124
+        }
+      }
+    },
+    "99": {
+      "rms_prev": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.07,
+          "final_window_alarm_rate": 0.018,
+          "window_alarm_rate": 0.0168,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.0714,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0092,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.16,
+          "final_window_alarm_rate": 0.04,
+          "window_alarm_rate": 0.0144,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.029,
+          "final_window_alarm_rate": 0.0145,
+          "window_alarm_rate": 0.0016,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.0565,
+          "final_window_alarm_rate": 0.0161,
+          "window_alarm_rate": 0.0048,
+          "vehicles": 124
+        }
+      },
+      "riemann_prev": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.034,
+          "final_window_alarm_rate": 0.014,
+          "window_alarm_rate": 0.0089,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.0625,
+          "final_window_alarm_rate": 0.0625,
+          "window_alarm_rate": 0.0027,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.04,
+          "final_window_alarm_rate": 0.04,
+          "window_alarm_rate": 0.0163,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.0435,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.006,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.0403,
+          "final_window_alarm_rate": 0.0161,
+          "window_alarm_rate": 0.007,
+          "vehicles": 124
+        }
+      },
+      "pv_riemann": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.032,
+          "final_window_alarm_rate": 0.01,
+          "window_alarm_rate": 0.0072,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.029,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0057,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.0161,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0032,
+          "vehicles": 124
+        }
+      },
+      "pv_wasserstein_channels": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.056,
+          "final_window_alarm_rate": 0.02,
+          "window_alarm_rate": 0.01,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.0714,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0161,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.08,
+          "final_window_alarm_rate": 0.04,
+          "window_alarm_rate": 0.0056,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.0435,
+          "final_window_alarm_rate": 0.0435,
+          "window_alarm_rate": 0.0124,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.0484,
+          "final_window_alarm_rate": 0.0323,
+          "window_alarm_rate": 0.0099,
+          "vehicles": 124
+        }
+      },
+      "pv_wasserstein_histograms": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.044,
+          "final_window_alarm_rate": 0.026,
+          "window_alarm_rate": 0.0161,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.1429,
+          "final_window_alarm_rate": 0.1429,
+          "window_alarm_rate": 0.1193,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.04,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0308,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.029,
+          "final_window_alarm_rate": 0.029,
+          "window_alarm_rate": 0.0126,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.0403,
+          "final_window_alarm_rate": 0.0323,
+          "window_alarm_rate": 0.0267,
+          "vehicles": 124
+        }
+      },
+      "pv_mean_shift": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.058,
+          "final_window_alarm_rate": 0.038,
+          "window_alarm_rate": 0.0277,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.08,
+          "final_window_alarm_rate": 0.04,
+          "window_alarm_rate": 0.0117,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.058,
+          "final_window_alarm_rate": 0.0145,
+          "window_alarm_rate": 0.0381,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.0484,
+          "final_window_alarm_rate": 0.0161,
+          "window_alarm_rate": 0.0236,
+          "vehicles": 124
+        }
+      }
+    },
+    "99.5": {
+      "rms_prev": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.04,
+          "final_window_alarm_rate": 0.004,
+          "window_alarm_rate": 0.0087,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.0714,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0046,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.08,
+          "final_window_alarm_rate": 0.04,
+          "window_alarm_rate": 0.0039,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.0145,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.001,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.0323,
+          "final_window_alarm_rate": 0.0081,
+          "window_alarm_rate": 0.0019,
+          "vehicles": 124
+        }
+      },
+      "riemann_prev": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.016,
+          "final_window_alarm_rate": 0.004,
+          "window_alarm_rate": 0.0023,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.04,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0114,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.0081,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0023,
+          "vehicles": 124
+        }
+      },
+      "pv_riemann": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.024,
+          "final_window_alarm_rate": 0.01,
+          "window_alarm_rate": 0.0048,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.029,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0024,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.0161,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0013,
+          "vehicles": 124
+        }
+      },
+      "pv_wasserstein_channels": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.03,
+          "final_window_alarm_rate": 0.01,
+          "window_alarm_rate": 0.0064,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.0714,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0115,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.04,
+          "final_window_alarm_rate": 0.04,
+          "window_alarm_rate": 0.0021,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.029,
+          "final_window_alarm_rate": 0.029,
+          "window_alarm_rate": 0.0083,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.0323,
+          "final_window_alarm_rate": 0.0242,
+          "window_alarm_rate": 0.0064,
+          "vehicles": 124
+        }
+      },
+      "pv_wasserstein_histograms": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.04,
+          "final_window_alarm_rate": 0.018,
+          "window_alarm_rate": 0.012,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.1429,
+          "final_window_alarm_rate": 0.1429,
+          "window_alarm_rate": 0.1066,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.04,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0246,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.029,
+          "final_window_alarm_rate": 0.029,
+          "window_alarm_rate": 0.01,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.0403,
+          "final_window_alarm_rate": 0.0323,
+          "window_alarm_rate": 0.0226,
+          "vehicles": 124
+        }
+      },
+      "pv_mean_shift": {
+        "healthy_test": {
+          "vehicle_alarm_rate": 0.036,
+          "final_window_alarm_rate": 0.022,
+          "window_alarm_rate": 0.0191,
+          "vehicles": 500
+        },
+        "class_1": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 16
+        },
+        "class_2": {
+          "vehicle_alarm_rate": 0.0,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0,
+          "vehicles": 14
+        },
+        "class_3": {
+          "vehicle_alarm_rate": 0.04,
+          "final_window_alarm_rate": 0.0,
+          "window_alarm_rate": 0.0027,
+          "vehicles": 25
+        },
+        "class_4": {
+          "vehicle_alarm_rate": 0.058,
+          "final_window_alarm_rate": 0.0145,
+          "window_alarm_rate": 0.0279,
+          "vehicles": 69
+        },
+        "all_fault": {
+          "vehicle_alarm_rate": 0.0403,
+          "final_window_alarm_rate": 0.0081,
+          "window_alarm_rate": 0.0161,
+          "vehicles": 124
+        }
+      }
+    }
+  },
+  "median_final_window_score": {
+    "rms_prev": {
+      "healthy_test": 0.7758,
+      "class_4": 0.764
+    },
+    "riemann_prev": {
+      "healthy_test": 0.8407,
+      "class_4": 0.8287
+    },
+    "pv_riemann": {
+      "healthy_test": 0.7877,
+      "class_4": 0.7732
+    },
+    "pv_wasserstein_channels": {
+      "healthy_test": 0.8153,
+      "class_4": 0.7624
+    },
+    "pv_wasserstein_histograms": {
+      "healthy_test": 0.8123,
+      "class_4": 0.82
+    },
+    "pv_mean_shift": {
+      "healthy_test": 0.922,
+      "class_4": 0.8666
+    }
+  },
+  "isolation_tte_bin": {
+    "rms_prev": {
+      "class_1": 0.25,
+      "class_2": 0.143,
+      "class_3": 0.077,
+      "class_4": 0.314,
+      "overall": 0.238,
+      "tested": 63
+    },
+    "riemann_prev": {
+      "class_1": 0.125,
+      "class_2": 0.143,
+      "class_3": 0.308,
+      "class_4": 0.4,
+      "overall": 0.317,
+      "tested": 63
+    },
+    "pv_riemann": {
+      "class_1": 0.25,
+      "class_2": 0.286,
+      "class_3": 0.154,
+      "class_4": 0.314,
+      "overall": 0.27,
+      "tested": 63
+    },
+    "pv_wasserstein_channels": {
+      "class_1": 0.5,
+      "class_2": 0.429,
+      "class_3": 0.231,
+      "class_4": 0.257,
+      "overall": 0.302,
+      "tested": 63
+    },
+    "pv_wasserstein_histograms": {
+      "class_1": 0.25,
+      "class_2": 0.143,
+      "class_3": 0.231,
+      "class_4": 0.314,
+      "overall": 0.27,
+      "tested": 63
+    },
+    "pv_mean_shift": {
+      "class_1": 0.5,
+      "class_2": 0.429,
+      "class_3": 0.231,
+      "class_4": 0.286,
+      "overall": 0.317,
+      "tested": 63
+    }
+  }
+}
